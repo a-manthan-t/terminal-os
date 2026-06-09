@@ -1,0 +1,7 @@
+# Compiled and debugging outputs.
+/target
+dump.txt
+kernel8.img
+
+# Documents from Broadcom, Arm, etc. on the Pi Zero 2W's hardware.
+hardware_docs/

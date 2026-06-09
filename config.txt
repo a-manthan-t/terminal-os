@@ -1,0 +1,10 @@
+arm_64bit=1
+kernel=kernel8.img
+dtparam=act_led_trigger=none
+
+arm_freq=1000
+arm_freq_min=1000
+
+gpu_mem=16
+
+enable_uart=1

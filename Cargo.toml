@@ -1,0 +1,39 @@
+[package]
+name = "tos"
+version = "1.0.0"
+edition = "2024"
+resolver = "3"
+
+[[bin]]
+name = "tos"
+path = "src/main.rs"
+bench = false
+doctest = false
+test = false
+
+[dependencies]
+embassy-executor = "0.10.0"
+embassy-time = { version = "0.5.1", features = ["tick-hz-10_000_000"] }
+embassy-time-driver = "0.2.2"
+embassy-time-queue-utils = "0.3.2"
+embassy-sync = "0.8.0"
+embassy-futures = "0.1.2"
+critical-section = "1.2.0"
+talc = { version = "5.0.3", features = ["counters"] }
+lock_api = "0.4.14"
+ratatui = { version = "0.30.0", default-features = false }
+rune = { git = "https://github.com/rune-rs/rune", branch = "main", default-features = false, features = ["alloc"] }
+
+[profile.dev]
+panic = "abort"
+strip = true
+lto = true
+codegen-units = 16
+opt-level = "z"
+
+[profile.release]
+panic = "abort"
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "z"
